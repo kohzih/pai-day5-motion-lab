@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マンガで学ぶロボットの運動制御｜Physical AI 第5回演習</title>
+<meta name="description" content="ミオとピコと一緒に、フィードバックからPID制御、力制御、振り子の実験まで。全9話のマンガと動かせる図で学ぶロボットの運動制御。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar wrap">
+<a class="logo" href="#1"><svg viewBox="0 0 64 58" width="51" aria-hidden="true" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M32 7v10"/><circle cx="32" cy="6" r="4" fill="#ffdb36"/><rect x="2" y="25" width="60" height="19" rx="8" fill="#1ac5d7"/><rect x="8" y="14" width="48" height="38" rx="16" fill="white"/><rect x="14" y="21" width="36" height="23" rx="11" fill="currentColor"/><path d="M25 29v7m14-7v7" stroke="#4af4fe" stroke-width="5"/></svg>
+<span><small>PHYSICAL AI　 /　 DAY 05</small>マンガで学ぶ<span>運動制御</span></span></a>
+<button id="toc"><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 5h3m3 0h12M3 12h3m3 0h12M3 19h3m3 0h12"/></svg>もくじ</button>
+</div></header>
+<main class="wrap">
+<div class="heading"><div class="chapter"><b id="number"></b><h1 tabindex="-1" id="title"></h1></div>
+<nav><span id="progress"></span><button class="prev" aria-label="前の話へ">‹</button><button class="next">次の話 <span>→</span></button></nav></div>
+<article id="comic" aria-label="左から読むマンガ"></article>
+<section class="lab" aria-label="操作できる実験">
+<div class="stage"><div class="labtitle"><b><svg width="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.4" stroke-linejoin="round"><path d="M8 2h8m-6 0v8L3 21h18l-7-11V2M7 15h10"/></svg>実験</b><h2 id="experiment"></h2></div>
+<div id="display"></div>
+<div class="transport"><button id="play" aria-label="再生"></button><input type="range" id="seek" min="0" max="1000" value="0" aria-label="実験の時間"><output id="time"></output><button id="reset" aria-label="最初から再生" title="最初から再生">↻</button></div></div>
+<div class="settings"><div id="controls"></div><div id="result" aria-live="polite"></div><p id="tip"></p></div>
+</section>
+<details id="note"><summary>ノートで確認<span id="ref"></span></summary><div id="explain"></div></details>
+<section id="quiz"></section>
+<div class="bottom"><button class="prev">← 前の話</button><button class="next"></button></div>
+<footer>Physical AI 第5回演習をもとにした個人の学習用マンガ<br>図はブラウザで計算した教材用モデルです。実機には接続しません。</footer>
+</main>
+<dialog><div class="dialogbar"><strong>全9話のもくじ</strong><button id="close" aria-label="閉じる">✕</button></div><div id="list"></div></dialog>
+<script src="story.js"></script><script src="lab.js"></script>
+</body></html>

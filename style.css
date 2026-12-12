@@ -1,0 +1,113 @@
+*{box-sizing:border-box}
+:root{--ink:#111d33;--yellow:#ffdb36;--aqua:#8ae4ee;--blue:#006bbb;--grid:#daecf3;--line:2.5px solid var(--ink);--shadow:4px 4px 0 var(--ink)}
+body{margin:0;color:var(--ink);font:600 16px/1.65 "Yu Gothic UI","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;background:radial-gradient(#dfdbc9 .85px,transparent 1px) 0 0/8px 8px,#fffbed}
+button,input{color:inherit;font:inherit;cursor:pointer;accent-color:var(--blue)}
+button{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:white;border:2px solid;border-radius:8px;min-height:40px;padding:5px 15px;font-weight:800;line-height:1.2;box-shadow:2px 2px 0 var(--ink);transition:transform .15s,background .15s}
+button:disabled{opacity:.36;cursor:default;box-shadow:none}
+button:active:enabled{transform:translate(2px,2px);box-shadow:none}
+@media(hover:hover){button:hover:enabled{background:#dbf7fc;transform:translateY(-1px)}}
+:focus-visible{outline:3px solid #ff7334;outline-offset:3px}
+.wrap{width:min(1060px,92%);margin:auto}
+header{background:#fff;border-bottom:3px solid}
+.bar,.logo,.heading,.chapter,nav,.bottom,.labtitle,.dialogbar,.transport,label,.choice,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{height:76px}
+.logo{color:inherit;font-size:23px;line-height:1.2;text-decoration:none;letter-spacing:.01em;font-weight:1000;gap:9px}
+.logo small{font:900 11px/1.6 Arial,sans-serif;display:block;letter-spacing:2px}
+.logo span span{background:linear-gradient(transparent 65%,var(--yellow) 65%)}
+.logo svg{transform:rotate(-9deg)}
+.heading{margin:26px 0 20px}
+.chapter{gap:19px}
+#number{background:var(--yellow);border:var(--line);font-size:19px;font-weight:1000;padding:3px 16px;box-shadow:3px 3px;transform:rotate(-4deg);white-space:nowrap}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(23px,3vw,34px);font-weight:1000;line-height:1.35;outline:none!important;letter-spacing:.015em}
+nav{gap:10px}
+#progress{font:bold 15px Arial;white-space:nowrap;letter-spacing:2px;margin-right:7px}
+#progress strong{font-size:21px}
+nav .prev{width:40px;padding:0 0 3px;font:700 28px/1 Arial}
+.next{background:var(--yellow);white-space:nowrap}
+.next span{font:900 21px/1 Arial}
+#comic{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+figure,.lab,details,#quiz{background:white;border:3px solid;box-shadow:var(--shadow);border-radius:12px;overflow:hidden}
+figure{border-radius:5px;display:flex;flex-direction:column}
+.pic{position:relative;aspect-ratio:1.94;overflow:hidden;background:#c5edfc}
+.art{position:absolute;inset:0;overflow:hidden}
+.art:after{content:"";position:absolute;width:100%;aspect-ratio:1.5;top:50%;left:50%;transform:translate(-50%,-50%) scale(1.027);background:var(--sheet) var(--pos)/300% 300%}
+figcaption{border-top:3px solid;position:relative;padding:14px 19px;font-size:17px;line-height:1.58;font-weight:750;display:flex;gap:13px;align-items:baseline;flex:1}
+figcaption:before{content:"";position:absolute;width:21px;height:21px;left:15%;top:-13px;border-top:3px solid;border-left:3px solid;background:white;transform:skewX(19deg) rotate(45deg)}
+figure+figure figcaption:before{left:81%;transform:skewX(-19deg) rotate(45deg)}
+figcaption b,.labtitle b{flex:none;background:var(--yellow);font-size:14px;padding:1px 9px;border:2px solid;border-radius:5px;line-height:1.6;font-weight:900}
+figure+figure b{background:var(--aqua)}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{from{transform:scale(1.09)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:no-preference){figure{animation:arrive .3s both}figure+figure{animation-delay:.14s}.art{animation:pop .65s ease-out both}figcaption{animation:arrive .25s .25s both}figure+figure figcaption{animation-delay:.42s}}
+.lab{display:grid;grid-template-columns:60% 40%;margin:24px 0 18px}
+.stage{min-width:0;display:flex;flex-direction:column;background:linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),#f6fcff;background-size:22px 22px}
+.labtitle{justify-content:flex-start;padding:16px 20px 2px}
+h2{font-size:20px;line-height:1.4;font-weight:900}
+.labtitle b{display:flex;align-items:center;gap:4px;background:var(--ink);border-color:var(--ink);color:white;border-radius:6px}
+.labtitle svg{color:var(--yellow)}
+#display{margin:auto 0}
+#display svg{display:block;width:100%;overflow:visible;font-family:inherit;font-weight:700}
+.legend{justify-content:center;font-size:14px;gap:19px;flex-wrap:wrap}
+.legend i{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.transport{padding:8px 19px 16px;gap:10px}
+.transport button{border:2px solid;box-shadow:none;min-height:34px;height:34px;width:34px;flex:none;border-radius:50%;padding:0;font:900 15px Arial}
+#play{background:var(--yellow)}
+#reset{font-size:22px}
+#time{min-width:52px;font:700 15px Arial;text-align:center}
+input[type=range]{min-width:0;display:block;width:100%;height:23px;margin:0}
+.settings{border-left:var(--line);padding:21px 23px;display:flex;flex-direction:column;justify-content:center;gap:13px}
+.choice{gap:6px;margin-bottom:13px}
+.choice button{flex:1;padding:7px 2px;font-size:15px;box-shadow:none}
+.choice button[aria-pressed=true],#quiz button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+label{font-size:15px;margin-top:6px}
+label output{color:var(--blue);font:bold 18px Arial}
+#result{padding:10px 12px;background:#e6f7ff;border-radius:6px;color:#114d72;font-size:16px;font-weight:800;white-space:pre-line;font-variant-numeric:tabular-nums}
+#tip{font-size:15px;line-height:1.7}
+#tip:before{content:"ヒント";font-weight:900;font-size:13px;background:var(--yellow);border-radius:3px;padding:2px 6px;margin-right:7px}
+details,#quiz{margin:20px 0;border-width:2px;box-shadow:3px 3px 0}
+summary{padding:14px 22px;cursor:pointer;font-size:18px;font-weight:900}
+summary span{font-size:14px;color:#47617d;margin-left:14px}
+#explain{max-width:810px;margin:auto;padding:0 24px 10px;font-weight:500;line-height:1.9}
+#explain p{margin-bottom:18px}
+.formula{background:#edf6fc;white-space:pre-wrap;border-left:4px solid #168ab9;padding:12px;font-family:Consolas,"Meiryo",sans-serif;font-weight:600;overflow-wrap:anywhere}
+#quiz{padding:18px 22px}
+#quiz strong{display:inline-block;border-bottom:5px solid var(--yellow);line-height:1.1}
+#quiz p{margin:8px 0}
+#quiz button{font-size:15px;margin:4px 10px 4px 0}
+#feedback:not(:empty){margin-top:13px;color:#125374}
+footer{text-align:center;font-size:13px;color:#4f5d71;margin:32px auto;padding-top:20px;border-top:1px dashed}
+.bottom{margin:26px 0}
+dialog{width:min(510px,94%);color:inherit;border:3px solid;border-radius:14px;box-shadow:6px 6px;padding:0}
+dialog::backdrop{background:#09183099}
+.dialogbar{padding:13px 18px;background:var(--yellow);border-bottom:var(--line);font-size:20px}
+#list a{display:flex;gap:16px;align-items:center;padding:10px 16px;color:inherit;text-decoration:none;border-bottom:1px dashed #bac7d5;line-height:1.45}
+#list a:hover,#list [aria-current=page]{background:#d6f6ff}
+#list small{display:block;color:#486077}
+#list b{font:900 22px Arial}
+@media(max-width:850px){
+.lab{grid-template-columns:55% 45%}.settings{padding:15px}.choice button{font-size:14px}
+figcaption{font-size:15px;padding:14px 11px;gap:8px}figcaption b{padding:0 5px;font-size:13px}
+.pic{aspect-ratio:1.65}h2{font-size:17px}.labtitle{padding:12px 10px;gap:8px}
+}
+@media(max-width:710px){
+.wrap{width:92%;max-width:530px}.bar{height:63px}.logo{font-size:18px;gap:5px}.logo svg{width:39px}.logo small{font-size:9px;letter-spacing:1px}
+#toc{font-size:14px;padding:4px 9px;gap:4px;min-height:35px}
+.heading{margin:19px 0 14px;flex-wrap:wrap;gap:12px}.chapter{gap:10px}h1{font-size:clamp(18px,5.25vw,25px)}
+#number{font-size:15px;padding:2px 8px}
+nav{width:100%;gap:8px}#progress{margin-right:auto;font-size:13px}#progress strong{font-size:17px}
+nav button,nav .prev{min-height:33px;font-size:14px}nav .prev{font-size:21px;width:34px}
+#comic,.lab{grid-template-columns:1fr}#comic{gap:14px}.pic{aspect-ratio:1.92}figcaption{font-size:15px}
+.settings{border-left:none;border-top:var(--line);gap:10px}.transport{padding:9px 11px 13px}
+.lab{margin:19px 0}#tip,#result{font-size:14px}
+#quiz,summary{padding:14px}#explain{padding:0 13px;font-size:15px}
+.bottom button{font-size:14px;padding:6px 10px}.bottom{gap:6px}
+footer{font-size:11px}.legend{font-size:12px;gap:10px}
+}
+@media(max-width:360px){.logo svg{display:none}.labtitle b{padding:1px 4px}figcaption{display:block}figcaption b{margin-right:6px}.labtitle h2{font-size:16px}}
+
+
+.formula svg{display:block;width:100%;white-space:normal}
+#result{min-height:48px}
+@media(max-width:710px){.formula:has(svg){padding:2px}}
+
