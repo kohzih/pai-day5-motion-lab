@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>マンガで学ぶロボットの運動制御｜Physical AI 第5回演習</title>
-<meta name="description" content="ミオとピコと一緒に、フィードバックからPID制御、力制御、振り子の実験まで。全9話のマンガと動かせる図で学ぶロボットの運動制御。">
-<link rel="stylesheet" href="style.css">
+<meta name="description" content="ミオとピコと一緒に、フィードバックからPID制御、力制御、振り子の実験まで。全9話のマンガと動かせる図で学び、最後に5つのポイントを振り返ります。">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header><div class="bar wrap">
@@ -17,6 +17,10 @@
 <div class="heading"><div class="chapter"><b id="number"></b><h1 tabindex="-1" id="title"></h1></div>
 <nav><span id="progress"></span><button class="prev" aria-label="前の話へ">‹</button><button class="next">次の話 <span>→</span></button></nav></div>
 <article id="comic" aria-label="左から読むマンガ"></article>
+<section id="review" hidden aria-labelledby="review-title">
+<h2 id="review-title">運動制御を振り返る5つのポイント</h2>
+<ol id="points"></ol>
+</section>
 <section class="lab" aria-label="操作できる実験">
 <div class="stage"><div class="labtitle"><b><svg width="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.4" stroke-linejoin="round"><path d="M8 2h8m-6 0v8L3 21h18l-7-11V2M7 15h10"/></svg>実験</b><h2 id="experiment"></h2></div>
 <div id="display"></div>
@@ -28,6 +32,6 @@
 <div class="bottom"><button class="prev">← 前の話</button><button class="next"></button></div>
 <footer>Physical AI 第5回演習をもとにした個人の学習用マンガ<br>図はブラウザで計算した教材用モデルです。実機には接続しません。</footer>
 </main>
-<dialog><div class="dialogbar"><strong>全9話のもくじ</strong><button id="close" aria-label="閉じる">✕</button></div><div id="list"></div></dialog>
-<script src="story.js"></script><script src="lab.js"></script>
+<dialog><div class="dialogbar"><strong>もくじ　全9話とまとめ</strong><button id="close" aria-label="閉じる">✕</button></div><div id="list"></div></dialog>
+<script src="story.js?v=2"></script><script src="lab.js?v=2"></script>
 </body></html>

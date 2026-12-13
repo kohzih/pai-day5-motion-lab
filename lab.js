@@ -219,16 +219,38 @@ function stability(){
  }
  $('.transport').style.display=v.mode?'flex':'none'
 }
+const chapters=[...stories,review];
+$('#points').innerHTML=review.points.map((point,i)=>`<li>
+ <b class="step-number">${pad(i+1)}</b>
+ <div><h3>${point.title}</h3><p>${point.text}</p>
+ ${point.extra?'<p>'+point.extra+'</p>':''}
+ <div class="revisit"><small>講義スライド p.${point.pages}</small>
+ ${point.lessons.map(n=>`<a href="#${n}" aria-label="第${n}話 ${stories[n-1].topic}の実験に戻る">第${n}話 ↗</a>`).join('')}
+ </div></div></li>`).join('');
 function go(){
- page=Number(location.hash.slice(1))-1;if(!Number.isInteger(page)||!stories[page])page=0;
- v=state[page];const s=stories[page];
- document.title=s.title+'｜第'+(page+1)+'話 マンガで学ぶ運動制御';
- $('#title').textContent=s.title;$('#number').textContent='第'+(page+1)+'話';
- $('#progress').innerHTML='<strong>'+pad(page+1)+'</strong> / 09';
+ cancelAnimationFrame(frame);playing=false;
+ page=Number(location.hash.slice(1))-1;if(!Number.isInteger(page)||!chapters[page])page=0;
+ const s=chapters[page],final=s===review,beforeReview=page===stories.length-1;
+ const label=final?'まとめ':'第'+(page+1)+'話';
+ document.title=s.title+'｜'+label+' マンガで学ぶ運動制御';
+ $('#title').textContent=s.title;$('#number').textContent=label;
+ $('#progress').innerHTML='<strong>'+pad(page+1)+'</strong> / '+chapters.length;
  all('.prev').forEach(b=>b.disabled=!page);
- $('nav .next').innerHTML=page===8?'最初へ <span>↺</span>':'次の話 <span>→</span>';
- $('.bottom .next').textContent=page===8?'第1話に戻る ↺':'次へ　'+stories[page+1].topic+' →';
- $('#comic').innerHTML=s.say.map((line,i)=>`<figure><div class="pic" role="img" aria-label="${s.scene[i]}"><div class="art" style="--sheet:url(${i?'pico':'mio'}.webp);--pos:${page%3*50}% ${Math.floor(page/3)*50}%"></div></div><figcaption><b>${i?'ピコ':'ミオ'}</b><span>${line}</span></figcaption></figure>`).join('');
+ $('nav .next').innerHTML=final?'最初へ <span>↺</span>':(beforeReview?'まとめへ':'次の話')+' <span>→</span>';
+ $('.bottom .next').textContent=final?'第1話に戻る ↺':beforeReview?'まとめへ →':'次へ　'+stories[page+1].topic+' →';
+ $('#comic').innerHTML=s.say.map((line,i)=>{
+  const panel=final?(i?stories.length-1:0):page;
+  return `<figure><div class="pic" role="img" aria-label="${s.scene[i]}"><div class="art" style="--sheet:url(${i?'pico':'mio'}.webp);--pos:${panel%3*50}% ${Math.floor(panel/3)*50}%"></div></div><figcaption><b>${i?'ピコ':'ミオ'}</b><span>${line}</span></figcaption></figure>`
+ }).join('');
+ $('#review').hidden=!final;$('.lab').hidden=final;$('#note').hidden=final;
+ if(!final)showExperiment(s);
+ const q=s.q;$('#quiz').innerHTML='<strong>'+(final?'仕上げの応用クイズ':'ひとくちクイズ')+'</strong><p>'+q[0]+'</p>'+q.slice(1,-2).map(a=>'<button>'+a+'</button>').join('')+'<div role="status" id="feedback"></div>';
+ all('#quiz button').forEach((b,i)=>b.onclick=()=>{all('#quiz button').forEach(el=>el.setAttribute('aria-pressed',b===el));$('#feedback').textContent=(i===q.at(-2)?'正解！　':'おしい！　')+q.at(-1)});
+ $('#list').innerHTML=chapters.map((s,i)=>`<a href="#${i+1}" ${i===page?'aria-current="page"':''}><b>${pad(i+1)}</b><span>${s.title}<small>${s.topic}</small></span></a>`).join('');
+ window.scrollTo(0,0)
+}
+function showExperiment(s){
+ v=state[page];
  $('#experiment').textContent=s.lab;$('#ref').textContent='演習 '+s.ref;$('#note').open=false;
  $('#explain').innerHTML='<h3>'+s.topic+'</h3>'+s.note.map((p,i)=>'<p class="'+(i%2?'formula':'')+'">'+p+'</p>').join('');
  if(page===0){
@@ -239,19 +261,16 @@ function go(){
  path('M540 62 V144 H128 V81',blue,3)+txt(128,99,'▲',blue)+box(270,120,127,48,'white')+txt(334,151,'センサー',blue)+txt(182,151,'◀',blue),180);
  $('#explain .formula').innerHTML=diagram.replace(s.lab,'目標から手の位置を引いた誤差が制御器に入り、センサーが位置を戻す負帰還の図')
  }
- const q=s.q;$('#quiz').innerHTML='<strong>ひとくちクイズ</strong><p>'+q[0]+'</p>'+q.slice(1,-2).map(a=>'<button>'+a+'</button>').join('')+'<div role="status" id="feedback"></div>';
- all('#quiz button').forEach((b,i)=>b.onclick=()=>{all('#quiz button').forEach(el=>el.setAttribute('aria-pressed',b===el));$('#feedback').textContent=(i===q.at(-2)?'正解！　':'おしい！　')+q.at(-1)});
- $('#list').innerHTML=stories.map((s,i)=>`<a href="#${i+1}" ${i===page?'aria-current="page"':''}><b>${pad(i+1)}</b><span>${s.title}<small>${s.topic}</small></span></a>`).join('');
- $('.transport').style.display='flex';setup();window.scrollTo(0,0)
+ $('.transport').style.display='flex';setup()
 }
 all('.prev').forEach(b=>b.onclick=()=>location.hash=page);
-all('.next').forEach(b=>b.onclick=()=>location.hash=page===8?1:page+2);
+all('.next').forEach(b=>b.onclick=()=>location.hash=page===chapters.length-1?1:page+2);
 const dlg=$('dialog');
 $('#toc').onclick=()=>dlg.showModal();$('#close').onclick=()=>dlg.close();
 $('#list').onclick=()=>dlg.close();
 window.addEventListener('keydown',e=>{
  if(dlg.open||e.target.tagName==='INPUT'||e.altKey||e.ctrlKey||e.metaKey)return;
- if(e.key==='ArrowRight'&&page<8)location.hash=page+2;
+ if(e.key==='ArrowRight'&&page<chapters.length-1)location.hash=page+2;
  if(e.key==='ArrowLeft'&&page)location.hash=page
 });
 window.addEventListener('hashchange',go);go();

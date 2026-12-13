@@ -110,4 +110,27 @@ footer{font-size:11px}.legend{font-size:12px;gap:10px}
 .formula svg{display:block;width:100%;white-space:normal}
 #result{min-height:48px}
 @media(max-width:710px){.formula:has(svg){padding:2px}}
+[hidden]{display:none!important}
+#review{margin:26px 0;background:white;border:3px solid;border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+#review h2{padding:15px 24px;background:var(--yellow);border-bottom:var(--line)}
+#points{padding:0 28px;margin:0;list-style:none}
+#points li{display:flex;align-items:flex-start;gap:22px;padding:23px 0}
+#points li+li{border-top:2px dashed #bbcad6}
+.step-number{font:900 21px/1.1 Arial;background:var(--aqua);border:var(--line);padding:7px 9px;box-shadow:2px 2px;transform:rotate(-4deg)}
+#points h3{margin:0 0 7px;font-size:19px}
+#points p{max-width:52em;line-height:1.85;font-weight:500;margin-bottom:8px}
+.revisit{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px}
+.revisit small{color:#465b72;font-size:14px}
+.revisit a{color:#075c9d;font-weight:800;font-size:15px;text-underline-offset:4px;padding:4px 0}
+.revisit a:hover{background:#dbf7fc}
+@media(max-width:710px){
+ #review h2{padding:14px}
+ #points{padding:0 15px}
+ #points li{display:block;padding:18px 0}
+ .step-number{float:left;margin:0 11px 5px 0;font-size:16px;padding:4px 6px}
+ #points h3{font-size:17px;margin-bottom:12px}
+ #points p{font-size:15px;clear:left}
+ .revisit{gap:4px 18px}
+ .revisit small{width:100%}
+}
 
